@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You don’t need the carrot — Sky</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script>(function(){var t=localStorage.getItem('theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="nav-container"><nav>
+        <a class="logo" href="../index.html" aria-label="Sky, home">Sky</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle day / dusk mode" title="Toggle day / dusk">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.4M12 19.8v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+    </nav></div>
+    <main>
+        <article class="essay-body">
+            <a href="../writing.html" class="back-link">&larr; All writing</a>
+            <span class="meta">Tech & Society · <time datetime="2026-12-28">28 December 2026</time></span>
+            <h1>You don’t need the carrot</h1>
+            <div class="prose"><p>Recently I’ve been thinking a lot about agency in the age of agents, specifically in regard to agency without intent. While most of the technical bar is now removed by agents, agency remains scarce, let alone agency with intent. As such, the lowered floor and levitated ceiling of creation have led to an influx of mindless slop. Crafting tasteful, opinionated, impactful artifacts that can influence human behaviors positively maintains its superiority as the ultimate pursuit of greatness, irrespective of the means of production. </p>
+<p>When it comes to agency, most think of the word on the surface level, of its explicit meaning of self-directedness, thereby falling prey to the notion of being in motion. For it is tempting to be a heat-seeking missile, or a donkey following a dangling carrot, guided by second-hand taste. In fact, mindless agency is not unique to the age of Artificial Intelligence; it has always been a problem a lot of students and early graduates have wrestled with. I personally fell into this trap during my college years since I didn’t have a strong opinion on what to pursue and defaulted to following the well-charted path. Through the substitution of anxiety with hustling, I coped with the dreaded, suffocating swirl of the future that was swinging at my face.  </p>
+<p>As agents become increasingly intertwined with deep knowledge work, the issue of thoughtless agency is further exacerbated by the compounding effect of market competition and the attenuation in production effort, manifesting on both individual and corporate levels. Regarding individuals, social media platforms, on which attention is the major commodity, are particularly interesting. Assuming users on these sites are seeking attention with some hidden agendas (building social capital, job hunting, persuading someone of a belief, etc.), creating viral content is a means to an end. It is well known that content is an extremely competitive space, which inevitably leads to the emergence of copycats, for it is always more expedient to imitate than to invent and originate. The swarm of kindred feeds attempting to replicate a piece of original viral content through the reproduction of style, wording and colors is one of the exemplary cases, despite apparent backlash. Similarly, companies, regardless of size, face immense pressure for speed. Indeed, execution is a moat, but only if it aligns with the company’s mission and image. With generative models, it is alluring to create artifacts and claim originality with ease to compete for attention, without putting much intention into our prompts and their desired impact.</p>
+<p>Vagueness consequently creates a vacuum agents must fill — a residual effect of the lack of opinions. Without specifications, agents replace our ambiguities with a stuffing called regression to the mean, the soulless component that dims the sparks out of any creation and deprives it of the human element we all possess. For creation is an expression of oneself, through one’s infusion of beliefs, experiences and opinions into work we deeply care about. Throw away your carrot, and your nose will lead you to green paradise.  </p>
+</div>
+        </article>
+    </main>
+    <footer>
+        <p class="copyright">&copy; 2026 Sky. All rights reserved.</p>
+    </footer>
+    <script>
+    (function(){
+        var root=document.documentElement, t=document.getElementById('themeToggle');
+        t.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);localStorage.setItem('theme',n);});
+        var bar=document.getElementById('progressBar');
+        function s(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';document.querySelector('.nav-container').classList.toggle('scrolled',window.scrollY>10);}
+        window.addEventListener('scroll',s,{passive:true});s();
+    })();
+    </script>
+</body>
+</html>

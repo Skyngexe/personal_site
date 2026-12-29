@@ -39,6 +39,7 @@ titles = [
     'Everybody hates their own country',
     'The flavour of mud and pud',
     'Window washer from the Star',
+    'You don’t need the carrot',
 ]
 
 # --- Clean, consolidated taxonomy (8 categories, no overlaps) ---
@@ -79,6 +80,7 @@ CATEGORY_MAP = {
     'Everybody hates their own country': 'Culture & Society',
     'The flavour of mud and pud': 'Poems',
     'Window washer from the Star': 'Poems',
+    'You don’t need the carrot': 'Tech & Society',
 }
 
 # Order categories should appear in the filter bar
@@ -93,7 +95,7 @@ CATEGORY_ORDER = [
     'Short Stories',
 ]
 
-VERBATIM_TITLES = {'Window washer from the Star'}
+VERBATIM_TITLES = {'Window washer from the Star', 'You don’t need the carrot'}
 
 if not os.path.exists('essays.md'):
     print("essays.md not found.")
@@ -204,6 +206,10 @@ def get_html(md, preserve_line_breaks=False):
     return html
 
 
+DATES = {
+    'You don’t need the carrot': '<time datetime="2026-12-28">28 December 2026</time>',
+}
+
 index_cards = []
 categories = {}
 
@@ -216,6 +222,8 @@ for title, content in essays:
     category = CATEGORY_MAP.get(title, 'Philosophy & Reflection')
     card_title = title if title in VERBATIM_TITLES else f'{title}.'
 
+    stamp = ' · ' + DATES[title] if title in DATES else ''
+
     # Essay page
     page = (ESSAY_TEMPLATE
             .replace('{{TITLE}}', title)
@@ -223,7 +231,7 @@ for title, content in essays:
                 content,
                 preserve_line_breaks=(title in VERBATIM_TITLES),
             ))
-            .replace('{{CATEGORY}}', category))
+            .replace('{{CATEGORY}}', category + stamp))
     with open(os.path.join('essays', filename), 'w', encoding='utf-8') as f:
         f.write(page)
 
@@ -234,12 +242,13 @@ for title, content in essays:
 
     index_cards.append(
         '<article class="card" data-category="{cat}" data-words="{wc}">\n'
-        '                    <span class="card-cat">{cat}</span>\n'
+        '                    <span class="card-cat">{cat}{stamp}</span>\n'
         '                    <h3>{card_title}</h3>\n'
         '                    <p>{summary}</p>\n'
         '                    <a href="essays/{fn}" class="card-link">Continue reading &rarr;</a>\n'
         '                </article>'.format(
             cat=category,
+            stamp=stamp,
             card_title=card_title,
             summary=summary,
             fn=filename,
@@ -254,12 +263,13 @@ for cat, items in categories.items():
     cat_slug = re.sub(r'[^a-zA-Z0-9]+', '-', cat.lower()).strip('-')
     items_html = "\n".join(
         '<article class="card">\n'
-        '                <span class="card-cat">{cat}</span>\n'
+        '                <span class="card-cat">{cat}{stamp}</span>\n'
         '                <h3>{display_title}</h3>\n'
         '                <p>{s}</p>\n'
         '                <a href="../essays/{fn}" class="card-link">Continue reading &rarr;</a>\n'
         '            </article>'.format(
             cat=cat,
+            stamp=' · ' + DATES[t] if t in DATES else '',
             display_title=t if t in VERBATIM_TITLES else f'{t}.',
             s=s,
             fn=fn,
