@@ -354,3 +354,57 @@ When it comes to agency, most think of the word on the surface level, of its exp
 As agents become increasingly intertwined with deep knowledge work, the issue of thoughtless agency is further exacerbated by the compounding effect of market competition and the attenuation in production effort, manifesting on both individual and corporate levels. Regarding individuals, social media platforms, on which attention is the major commodity, are particularly interesting. Assuming users on these sites are seeking attention with some hidden agendas (building social capital, job hunting, persuading someone of a belief, etc.), creating viral content is a means to an end. It is well known that content is an extremely competitive space, which inevitably leads to the emergence of copycats, for it is always more expedient to imitate than to invent and originate. The swarm of kindred feeds attempting to replicate a piece of original viral content through the reproduction of style, wording and colors is one of the exemplary cases, despite apparent backlash. Similarly, companies, regardless of size, face immense pressure for speed. Indeed, execution is a moat, but only if it aligns with the company’s mission and image. With generative models, it is alluring to create artifacts and claim originality with ease to compete for attention, without putting much intention into our prompts and their desired impact.
 
 Vagueness consequently creates a vacuum agents must fill — a residual effect of the lack of opinions. Without specifications, agents replace our ambiguities with a stuffing called regression to the mean, the soulless component that dims the sparks out of any creation and deprives it of the human element we all possess. For creation is an expression of oneself, through one’s infusion of beliefs, experiences and opinions into work we deeply care about. Throw away your carrot, and your nose will lead you to green paradise.  
+
+Graduation Ceremony, University, Rituals & Self
+I have never been fond of my graduation ceremony, for it exists in limbo, the awkward time vacuum when we transition from university to workplace, where we start acquiring the white collar symptoms: bad back (from bad posture), dry eyes and the extinguished glitters of the eyes. On a random Thursday, we take annual leave to attend the ceremony for the celebration of university’s conclusion (which has long passed), with the dressing of faculty’s gowns and the receiving of diplomas (a prop, the official one to be collected elsewhere).
+
+Puzzling, indeed. Perhaps we are just returning to unpause the stasis, a spell we casted onto campus to freeze our memories, to prevent them from being washed away by the recurring waves of freshmen and graduates, of excitement and anxiety, of the formation and displacement of memories.
+
+Or maybe I am just a coward, afraid of returning to a place where promises were made, naive or not.
+
+Has the pupil learnt enough to descend the mountain?
+
+On being aware
+It was only until recently did I start introspecting why I think, feel and desire a certain way. Looking back, it took a lot more time than I expected to arrive at this destination, where I started unpacking previously accumulated cognitive fatigue (scattered unattended ideas occupying my brain, googling this gave me something called the brain dump effect).
+
+The journey of self-exploration started way earlier than we expected. Perhaps it began as early as our infancy, when we learned to develop an understanding of our alien body while staring at a mirror, discharging bodily fluids and avoiding the formidable smells of rotten food. From self-touch and other physical sensations, a newborn develops an internal map of one’s body, slowly becoming accustomed to it as an extension of oneself. Intuitively, acceptance of the body precedes the acceptance of mind, and the latter often comes much later in life.
+
+I once had several strange episodes of dissociation, where my perception of the surroundings became disentangled from my consciousness, as if I was watching my life unfold from a third person perspective behind a transparent screen. One of them happened on a manless beach covered by silvery moonlight, where I stumbled upon during my trip in Thailand. There, I stood and witnessed the dark sky crushing down on the corners of my eyes, battling the white splashes of the waves for sovereignty. In the thunderstorm-like noises, I inspected my alien arms, and got amused by the strange extension of its end: the palm, the five weird strokes that grew out of it. I curled my fingers, deliberately feeling the tightening sensation of the muscles and skin. I continued to play with my hands while scrutinizing it back and forth. It felt surreal and incredible. These depersonalization and derealization experiences were of interest because it exposed the close relationship between perception and awareness, and gave me a liberating sensation that emancipated me from the biological chain of body schema (the unconscious internal map of one’s body). In this process, my body was no longer acting as a vessel for my awareness, for its disintegration blurred the contour line between the physical and mental world, where I sat simultaneously in the driver’s and passenger’s seat, thereby granting me unparalleled clarity over my sense of self.
+
+Such clarity did not last longer, for the world has its own ways to drown you out. It was until recently where I regained this sense of clarity, after venturing across the forbidden line, on the muddy trail of a snowy mountain. Under the starry light, on the horse ride back to the hostel under the starry light, I was reborn.
+
+Our education system inculcates us with a wide curriculum, which were taught without scoping in the fact that every subject is a human creation. We study a matter of study without realizing we are a matter of study through the lens of this study. In other words, knowledge is alienated and separated from the true essence. We were taught Maslow's hierarchy of needs without subjecting ourselves to this pyramid, as if we were exempted from it. Similarly, art touches man’s soul,  for we resonate with the author’s self-expression.
+
+We are studying systems without realizing we are the system. The world is made of intricate, interconnected systems, and there’s no doubt that evil exists within these systems, for some are systemically biased, corrupted, violent. The internet likes to celebrate the idea of escaping the “system”, but everything is an equilibrium of its own. Then, the most important part of life is figuring out what kind of system you want to be in, or even more profoundly, what kind of system you can create out of the existing systems.
+
+September & Broken Telescope
+Summer has come and passed,
+The innocent can never last,
+Wake me up when September ends.
+
+The bell rang and rang,
+You ran and ran,
+Into days blended into a giant candle.
+When you were busy kicking sand with your sandals,
+In your school uniform with stains from a melting popsicle.
+Or was it the wax from the candle?
+
+September has always reminded me of my adolescence years, of the buzzing sound of cicadas, the smell of wooden furniture, aircon, plastic covers of textbooks (some classmates wrapped them up), of the overlapping summertime conversations happening inside every corner of the classroom. Once in a while I bring out my telescope to inspect this restless youthful period of naiveness.
+
+Lamentably, the daunting arrival of my twenties has made the September heat insufferable, for it has this dazzling effect of turning people into stinky shirts, strained eyes and office politics. From the melted lens of the telescope, I meet with my self-imposed judgement and disappointment.
+
+May the suffocating heat pass,
+Because the heatwaves been faking me out.
+Let my blackout last a little longer,
+So I can get pass this September.
+
+Archetype
+Between chit-chats with (younger) colleagues and batchmates in pantries or meeting rooms, with faces lit by bright dazzling white office lights, several slightly raised eyebrows would appear between steamy cups of cinnamon tea, espresso and americano whenever I mentioned my college. ” Really?! You don’t seem like someone from there.” is a common response, followed by the association of my personality (or vibe) to be UST-like. Funnily enough, the sheer thought of studying in UST troubled my younger self so much that it never appeared in my top 5 JUPAS choices. I have heard enough of the horror stories on the mountains of assignments and exams. Without physics as an elective, HKU was out of play, so CUHK it was.
+
+Anyhow, CUHK ended up being quite stressful, and I morphed into the kind of person who always talked about internship, career and salary, manifesting the powerlessness over my future in the form of panicful hustling, in fear of the cascading effects of the intractable unreoverability. That’s probably when I have acquired the archetype of being a “career-driven” person who stresses others out.
+
+Indeed it was quite easy to lose sight of yourself in uni, especially when I didn’t have a clear goal in the beginning. Having a false sense of urgency and ambition was more forgiving than admitting that you were still  “figuring” it out.
+
+University is very much like hill climbing, your background dictates the starting point. From your footing, some paths are marked with flags, some are barren, all pointing to different summits.
+
+So how can one find one’s path amidst the overwhelming crowd and choices? I guess it’s still the good old, chill and listen to your hard shit.

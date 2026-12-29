@@ -36,12 +36,16 @@
     // Year-only entries stay out of the month choices.
     const periods = new Set();
     for (const {period} of entries) {
+        if (period === 'Undated') {
+            periods.add(period);
+            continue;
+        }
         periods.add(period.slice(0, 4));
         if (period.length >= 7) periods.add(period.slice(0, 7));
     }
     const monthLabel = new Intl.DateTimeFormat('en', {month: 'long', year: 'numeric', timeZone: 'UTC'});
     for (const period of [...periods].sort()) {
-        const label = period.length === 4 ? period : monthLabel.format(new Date(period + '-01'));
+        const label = period === 'Undated' || period.length === 4 ? period : monthLabel.format(new Date(period + '-01'));
         date.add(new Option(label, period));
     }
 

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduation Ceremony, University, Rituals & Self — Sky</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script>(function(){var t=localStorage.getItem('theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="nav-container"><nav>
+        <a class="logo" href="../index.html" aria-label="Sky, home">Sky</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle day / dusk mode" title="Toggle day / dusk">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.4M12 19.8v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+    </nav></div>
+    <main>
+        <article class="essay-body">
+            <a href="../writing.html" class="back-link">&larr; All writing</a>
+            <span class="meta">Rituals & Everyday · <time datetime="2026-06-11">11 June 2026</time></span>
+            <h1>Graduation Ceremony, University, Rituals & Self</h1>
+            <div class="prose"><p>I have never been fond of my graduation ceremony, for it exists in limbo, the awkward time vacuum when we transition from university to workplace, where we start acquiring the white collar symptoms: bad back (from bad posture), dry eyes and the extinguished glitters of the eyes. On a random Thursday, we take annual leave to attend the ceremony for the celebration of university’s conclusion (which has long passed), with the dressing of faculty’s gowns and the receiving of diplomas (a prop, the official one to be collected elsewhere).</p>
+<p>Puzzling, indeed. Perhaps we are just returning to unpause the stasis, a spell we casted onto campus to freeze our memories, to prevent them from being washed away by the recurring waves of freshmen and graduates, of excitement and anxiety, of the formation and displacement of memories.</p>
+<p>Or maybe I am just a coward, afraid of returning to a place where promises were made, naive or not.</p>
+<p>Has the pupil learnt enough to descend the mountain?</p>
+</div>
+        </article>
+    </main>
+    <footer>
+        <p class="copyright">&copy; 2026 Sky. All rights reserved.</p>
+    </footer>
+    <script>
+    (function(){
+        var root=document.documentElement, t=document.getElementById('themeToggle');
+        t.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);localStorage.setItem('theme',n);});
+        var bar=document.getElementById('progressBar');
+        function s(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';document.querySelector('.nav-container').classList.toggle('scrolled',window.scrollY>10);}
+        window.addEventListener('scroll',s,{passive:true});s();
+    })();
+    </script>
+</body>
+</html>

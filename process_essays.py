@@ -41,6 +41,10 @@ titles = [
     'The flavour of mud and pud',
     'Window washer from the Star',
     'You don’t need the carrot',
+    'Graduation Ceremony, University, Rituals & Self',
+    'On being aware',
+    'September & Broken Telescope',
+    'Archetype',
 ]
 
 # --- Clean, consolidated taxonomy (8 categories, no overlaps) ---
@@ -82,6 +86,10 @@ CATEGORY_MAP = {
     'The flavour of mud and pud': 'Poems',
     'Window washer from the Star': 'Poems',
     'You don’t need the carrot': 'Tech & Society',
+    'Graduation Ceremony, University, Rituals & Self': 'Rituals & Everyday',
+    'On being aware': 'Philosophy & Reflection',
+    'September & Broken Telescope': 'Poems',
+    'Archetype': 'Identity & Self',
 }
 
 # Order categories should appear in the filter bar
@@ -96,7 +104,14 @@ CATEGORY_ORDER = [
     'Short Stories',
 ]
 
-VERBATIM_TITLES = {'Window washer from the Star', 'You don’t need the carrot'}
+VERBATIM_TITLES = {
+    'Window washer from the Star',
+    'You don’t need the carrot',
+    'Graduation Ceremony, University, Rituals & Self',
+    'On being aware',
+    'September & Broken Telescope',
+    'Archetype',
+}
 
 if not os.path.exists('essays.md'):
     print("essays.md not found.")
@@ -210,7 +225,6 @@ def get_html(md, preserve_line_breaks=False):
 # Use the earliest supported whole-piece date, at the precision evidenced.
 # Keys are exact titles. Values are YYYY, YYYY-MM or YYYY-MM-DD.
 WRITTEN = {
-    'You don’t need the carrot': '2026-12-28',
     'Attention is all we need': '2026-02-17',
     'Vitiligo': '2026-02-22',
     'We should be freakier': '2026-02-27',
@@ -222,6 +236,11 @@ WRITTEN = {
     'The view from (almost) fullway down': '2026-04-25',
     'Glitters of thy eyes': '2026-05-10',
     'Fortuity is the beauty of life': '2026-05-28',
+    'Graduation Ceremony, University, Rituals & Self': '2026-06-11',
+    'On being aware': '2026-08-01',
+    'Archetype': '2026-08-11',
+    'September & Broken Telescope': '2026-09-19',
+    'You don’t need the carrot': '2026-12-28',
 }
 
 # First single-piece additions to essays.md, in the author's local time.
@@ -281,7 +300,15 @@ times.update({t: written_time(day) for t, day in WRITTEN.items()})
 index_cards = {}
 categories = {}
 
-for title, content in essays:
+# Stable sorting retains the original order within the year-only group.
+def archive_order(item):
+    title = item[0]
+    return WRITTEN.get(title) or INDIVIDUAL_UPLOADS.get(title) or (
+        '2025' if title in ARCHIVE_2025 else 'Undated'
+    )
+
+
+for title, content in sorted(essays, key=archive_order):
     if not title or not content.strip():
         continue
 

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On being aware — Sky</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script>(function(){var t=localStorage.getItem('theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="nav-container"><nav>
+        <a class="logo" href="../index.html" aria-label="Sky, home">Sky</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle day / dusk mode" title="Toggle day / dusk">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.4M12 19.8v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+    </nav></div>
+    <main>
+        <article class="essay-body">
+            <a href="../writing.html" class="back-link">&larr; All writing</a>
+            <span class="meta">Philosophy & Reflection · <time datetime="2026-08-01">1 August 2026</time></span>
+            <h1>On being aware</h1>
+            <div class="prose"><p>It was only until recently did I start introspecting why I think, feel and desire a certain way. Looking back, it took a lot more time than I expected to arrive at this destination, where I started unpacking previously accumulated cognitive fatigue (scattered unattended ideas occupying my brain, googling this gave me something called the brain dump effect).</p>
+<p>The journey of self-exploration started way earlier than we expected. Perhaps it began as early as our infancy, when we learned to develop an understanding of our alien body while staring at a mirror, discharging bodily fluids and avoiding the formidable smells of rotten food. From self-touch and other physical sensations, a newborn develops an internal map of one’s body, slowly becoming accustomed to it as an extension of oneself. Intuitively, acceptance of the body precedes the acceptance of mind, and the latter often comes much later in life.</p>
+<p>I once had several strange episodes of dissociation, where my perception of the surroundings became disentangled from my consciousness, as if I was watching my life unfold from a third person perspective behind a transparent screen. One of them happened on a manless beach covered by silvery moonlight, where I stumbled upon during my trip in Thailand. There, I stood and witnessed the dark sky crushing down on the corners of my eyes, battling the white splashes of the waves for sovereignty. In the thunderstorm-like noises, I inspected my alien arms, and got amused by the strange extension of its end: the palm, the five weird strokes that grew out of it. I curled my fingers, deliberately feeling the tightening sensation of the muscles and skin. I continued to play with my hands while scrutinizing it back and forth. It felt surreal and incredible. These depersonalization and derealization experiences were of interest because it exposed the close relationship between perception and awareness, and gave me a liberating sensation that emancipated me from the biological chain of body schema (the unconscious internal map of one’s body). In this process, my body was no longer acting as a vessel for my awareness, for its disintegration blurred the contour line between the physical and mental world, where I sat simultaneously in the driver’s and passenger’s seat, thereby granting me unparalleled clarity over my sense of self.</p>
+<p>Such clarity did not last longer, for the world has its own ways to drown you out. It was until recently where I regained this sense of clarity, after venturing across the forbidden line, on the muddy trail of a snowy mountain. Under the starry light, on the horse ride back to the hostel under the starry light, I was reborn.</p>
+<p>Our education system inculcates us with a wide curriculum, which were taught without scoping in the fact that every subject is a human creation. We study a matter of study without realizing we are a matter of study through the lens of this study. In other words, knowledge is alienated and separated from the true essence. We were taught Maslow's hierarchy of needs without subjecting ourselves to this pyramid, as if we were exempted from it. Similarly, art touches man’s soul,  for we resonate with the author’s self-expression.</p>
+<p>We are studying systems without realizing we are the system. The world is made of intricate, interconnected systems, and there’s no doubt that evil exists within these systems, for some are systemically biased, corrupted, violent. The internet likes to celebrate the idea of escaping the “system”, but everything is an equilibrium of its own. Then, the most important part of life is figuring out what kind of system you want to be in, or even more profoundly, what kind of system you can create out of the existing systems.</p>
+</div>
+        </article>
+    </main>
+    <footer>
+        <p class="copyright">&copy; 2026 Sky. All rights reserved.</p>
+    </footer>
+    <script>
+    (function(){
+        var root=document.documentElement, t=document.getElementById('themeToggle');
+        t.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);localStorage.setItem('theme',n);});
+        var bar=document.getElementById('progressBar');
+        function s(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';document.querySelector('.nav-container').classList.toggle('scrolled',window.scrollY>10);}
+        window.addEventListener('scroll',s,{passive:true});s();
+    })();
+    </script>
+</body>
+</html>
