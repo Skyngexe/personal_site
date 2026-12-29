@@ -83,6 +83,12 @@ h3 { font-size: clamp(1.45rem,2vw,2rem); line-height: 1.15; letter-spacing: -.03
 .local-nav { gap:1.4rem; }
 .category-link { display:inline-block; text-decoration:none; color:var(--blue); border:1px solid var(--line); padding:.3rem .65rem; border-radius:3px; }
 .category-link[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+.date-filter { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; font:500 .88rem/1.5 var(--sans); }
+.date-filter select { font:inherit; padding:.4rem .6rem; border:1px solid var(--line); border-radius:3px; color:var(--ink); background:var(--sheet); }
+.date-filter button { font:inherit; color:var(--blue); padding:.4rem 0; border:none; background:none; text-decoration:underline; text-underline-offset:.2em; }
+.date-filter output { margin-left:auto; color:var(--muted); }
+.writing-year:not(:has(.card:not([hidden]))) { display:none; }
+.writing-year h2 { font-size:1.65rem; margin:2rem 0 .5rem; color:var(--blue); }
 #writing .card { display:grid; grid-template-columns:minmax(8rem,1fr) minmax(0,3fr) auto; align-items:baseline; gap:.35rem 1.5rem; padding:1.2rem 0; border-bottom:1px solid var(--line); }
 #writing .card h3 { grid-column:2; }
 #writing .card p { grid-column:2; color:var(--muted); line-height:1.4; }

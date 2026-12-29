@@ -1,3 +1,4 @@
+from datetime import date
 import os
 import re
 
@@ -139,7 +140,7 @@ ESSAY_TEMPLATE = """<!DOCTYPE html>
     <main>
         <article class="essay-body">
             <a href="../writing.html" class="back-link">&larr; All writing</a>
-            <span class="meta">{{CATEGORY}}</span>
+            <span class="meta">{{CATEGORY}}{{DATE}}</span>
             <h1>{{TITLE}}</h1>
             <div class="prose">{{CONTENT}}</div>
         </article>
@@ -206,11 +207,78 @@ def get_html(md, preserve_line_breaks=False):
     return html
 
 
-DATES = {
-    'You don’t need the carrot': '<time datetime="2026-12-28">28 December 2026</time>',
+# Use the earliest supported whole-piece date, at the precision evidenced.
+# Keys are exact titles. Values are YYYY, YYYY-MM or YYYY-MM-DD.
+WRITTEN = {
+    'You don’t need the carrot': '2026-12-28',
+    'Attention is all we need': '2026-02-17',
+    'Vitiligo': '2026-02-22',
+    'We should be freakier': '2026-02-27',
+    'La Vache': '2026-03-01',
+    'Rain': '2026-03-05',
+    'Maxxing': '2026-03-17',
+    'The Art of Living': '2026-03-21',
+    'Ego death is the death by Guillotine': '2026-04-02',
+    'The view from (almost) fullway down': '2026-04-25',
+    'Glitters of thy eyes': '2026-05-10',
+    'Fortuity is the beauty of life': '2026-05-28',
 }
 
-index_cards = []
+# First single-piece additions to essays.md, in the author's local time.
+# These approximate composition dates until stronger evidence is available.
+INDIVIDUAL_UPLOADS = {
+    'Beyond the hype and desperation of technological acceleration': '2026-06-28',  # 15f63d0
+    'Everybody hates their own country': '2026-07-02',  # 8fc7e43
+    'The flavour of mud and pud': '2026-07-05',  # fd8f994
+    'Window washer from the Star': '2026-08-23',  # b6c6c50
+}
+
+# Author-selected archive group. Individual composition dates are unknown.
+ARCHIVE_2025 = {
+    'Preface',
+    'Breakfast Ritual',
+    'Gifted polymorphism',
+    'Coffee break',
+    'Dissolution',
+    'Weight or lightness',
+    'Relationships',
+    'Tampering',
+    'Typhoon',
+    'Originality, authenticity and self-identity',
+    'Fantasy of my own funeral',
+    'Fake tattoo',
+    'Til then',
+    'Chaos and comfort',
+    'English Proficiency as a class indicator',
+    'Pool in the city',
+    'Endurance running is an abusive self-masturbatory act',
+    'The optimal distance of one another',
+    'The last semester, there goes my training wheels',
+    'Form over functionality',
+    'The anatomy of pretentious culture',
+}
+
+
+def written_time(value, prefix=""):
+    if not value:
+        return ''
+    if not re.fullmatch(r'[0-9]{4}(?:-[0-9]{2}){0,2}', value):
+        raise ValueError(f'Invalid writing date: {value}')
+    parts = list(map(int, value.split('-')))
+    year, month, day = (parts + [1, 1])[:3]
+    parsed = date(year, month, day)
+    label = [value, parsed.strftime('%B %Y'), f"{day} {parsed:%B %Y}"][len(parts)-1]
+    return f'<time datetime="{value}">{prefix}{label}</time>'
+
+
+unknown = (WRITTEN.keys() | ARCHIVE_2025 | INDIVIDUAL_UPLOADS.keys()) - {t for t, _ in essays}
+if unknown:
+    raise ValueError(f'Unknown writing titles: {unknown}')
+times = {t: written_time("2025") for t in ARCHIVE_2025}
+times.update({t: written_time(day) for t, day in INDIVIDUAL_UPLOADS.items()})
+times.update({t: written_time(day) for t, day in WRITTEN.items()})
+
+index_cards = {}
 categories = {}
 
 for title, content in essays:
@@ -222,8 +290,6 @@ for title, content in essays:
     category = CATEGORY_MAP.get(title, 'Philosophy & Reflection')
     card_title = title if title in VERBATIM_TITLES else f'{title}.'
 
-    stamp = ' · ' + DATES[title] if title in DATES else ''
-
     # Essay page
     page = (ESSAY_TEMPLATE
             .replace('{{TITLE}}', title)
@@ -231,7 +297,8 @@ for title, content in essays:
                 content,
                 preserve_line_breaks=(title in VERBATIM_TITLES),
             ))
-            .replace('{{CATEGORY}}', category + stamp))
+            .replace('{{CATEGORY}}', category)
+            .replace('{{DATE}}', ' · ' + times[title] if title in times else ''))
     with open(os.path.join('essays', filename), 'w', encoding='utf-8') as f:
         f.write(page)
 
@@ -240,7 +307,9 @@ for title, content in essays:
     wordcount = len(words)
     summary = ' '.join(words[:24]) + ('…' if wordcount > 24 else '')
 
-    index_cards.append(
+    day = WRITTEN.get(title) or INDIVIDUAL_UPLOADS.get(title)
+    year = day[:4] if day else ('2025' if title in ARCHIVE_2025 else 'Undated')
+    index_cards.setdefault(year, []).append(
         '<article class="card" data-category="{cat}" data-words="{wc}">\n'
         '                    <span class="card-cat">{cat}{stamp}</span>\n'
         '                    <h3>{card_title}</h3>\n'
@@ -248,7 +317,7 @@ for title, content in essays:
         '                    <a href="essays/{fn}" class="card-link">Continue reading &rarr;</a>\n'
         '                </article>'.format(
             cat=category,
-            stamp=stamp,
+            stamp='<br>' + times[title] if day else '',
             card_title=card_title,
             summary=summary,
             fn=filename,
@@ -269,7 +338,7 @@ for cat, items in categories.items():
         '                <a href="../essays/{fn}" class="card-link">Continue reading &rarr;</a>\n'
         '            </article>'.format(
             cat=cat,
-            stamp=' · ' + DATES[t] if t in DATES else '',
+            stamp=' · ' + times[t] if t in times else '',
             display_title=t if t in VERBATIM_TITLES else f'{t}.',
             s=s,
             fn=fn,
@@ -296,9 +365,17 @@ categories_nav = '<div class="categories">' + ''.join(category_links) + '</div>'
 with open('writing.html', 'r', encoding='utf-8') as f:
     orig_index = f.read()
 
+year_sections = []
+for year, cards in index_cards.items():
+    year_sections.append(
+        f'<section class="writing-year" aria-labelledby="year-{year}">'
+        f'<h2 id="year-{year}">{year}</h2>\n                '
+        + "\n                ".join(cards) + '</section>'
+    )
+
 grid_inner = (
     '\n                ' + categories_nav +
-    '\n                ' + "\n                ".join(index_cards) +
+    '\n                ' + "\n                ".join(year_sections) +
     '\n            '
 )
 
@@ -313,7 +390,7 @@ new_index = re.sub(
 with open('writing.html', 'w', encoding='utf-8') as f:
     f.write(new_index)
 
-print(f"Done: {len(index_cards)} essays, {len(categories)} categories.")
+print(f"Done: {sum(map(len, index_cards.values()))} essays, {len(categories)} categories.")
 for cat in CATEGORY_ORDER:
     if cat in categories:
         print(f"  {cat}: {len(categories[cat])}")

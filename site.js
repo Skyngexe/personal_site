@@ -23,7 +23,48 @@
     }
 
     const filters = Array.from(document.querySelectorAll('.category-link'));
-    const entries = document.querySelectorAll('#writing article[data-category]');
+    const controls = document.querySelector('#writing .date-filter');
+    if (!controls) return;
+    const date = controls.querySelector('select');
+    const clear = controls.querySelector('button');
+    const count = controls.querySelector('output');
+    const entries = Array.from(document.querySelectorAll('#writing article[data-category]'), card => ({
+        card,
+        period: card.querySelector('time')?.dateTime || card.closest('.writing-year').querySelector('h2').textContent
+    }));
+
+    // Year-only entries stay out of the month choices.
+    const periods = new Set();
+    for (const {period} of entries) {
+        periods.add(period.slice(0, 4));
+        if (period.length >= 7) periods.add(period.slice(0, 7));
+    }
+    const monthLabel = new Intl.DateTimeFormat('en', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+    for (const period of [...periods].sort()) {
+        const label = period.length === 4 ? period : monthLabel.format(new Date(period + '-01'));
+        date.add(new Option(label, period));
+    }
+
+    let topic = null;
+    function applyFilters() {
+        let matches = 0;
+        filters.forEach(item => item.setAttribute('aria-pressed', String(item === topic)));
+        for (const {card, period} of entries) {
+            card.hidden = !period.startsWith(date.value) || (!!topic && card.dataset.category !== topic.dataset.category);
+            if (!card.hidden) matches++;
+        }
+        count.textContent = matches ? matches + ' of ' + entries.length : 'No matches';
+        clear.hidden = !topic && !date.value;
+    }
+    date.addEventListener('change', applyFilters);
+    clear.addEventListener('click', () => {
+        topic = null;
+        date.value = '';
+        applyFilters();
+        date.focus();
+    });
+    controls.hidden = false;
+    applyFilters();
     filters.forEach(filter => {
         filter.href = filter.dataset.page;
         filter.setAttribute('aria-pressed', 'false');
@@ -34,9 +75,8 @@
         filter.addEventListener('click', event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
-            const active = filter.getAttribute('aria-pressed') === 'false';
-            filters.forEach(item => item.setAttribute('aria-pressed', String(active && item === filter)));
-            entries.forEach(entry => { entry.hidden = active && entry.dataset.category !== filter.dataset.category; });
+            topic = topic === filter ? null : filter;
+            applyFilters();
         });
     });
 })();
