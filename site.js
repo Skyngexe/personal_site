@@ -28,14 +28,15 @@
     const date = controls.querySelector('select');
     const clear = controls.querySelector('button');
     const count = controls.querySelector('output');
-    const entries = Array.from(document.querySelectorAll('#writing article[data-category]'), card => ({
-        card,
-        period: card.querySelector('time')?.dateTime || card.closest('.writing-year').querySelector('h2').textContent
-    }));
+    const entries = Array.from(document.querySelectorAll('#writing article[data-category]'), card => {
+        const dates = Array.from(card.querySelectorAll('time'), time => time.dateTime);
+        if (!dates.length) dates.push(card.closest('.writing-year').querySelector('h2').textContent);
+        return {card, dates};
+    });
 
     // Year-only entries stay out of the month choices.
     const periods = new Set();
-    for (const {period} of entries) {
+    for (const period of entries.flatMap(entry => entry.dates)) {
         if (period === 'Undated') {
             periods.add(period);
             continue;
@@ -53,8 +54,8 @@
     function applyFilters() {
         let matches = 0;
         filters.forEach(item => item.setAttribute('aria-pressed', String(item === topic)));
-        for (const {card, period} of entries) {
-            card.hidden = !period.startsWith(date.value) || (!!topic && card.dataset.category !== topic.dataset.category);
+        for (const {card, dates} of entries) {
+            card.hidden = !dates.some(day => day.startsWith(date.value)) || (!!topic && card.dataset.category !== topic.dataset.category);
             if (!card.hidden) matches++;
         }
         count.textContent = matches ? matches + ' of ' + entries.length : 'No matches';

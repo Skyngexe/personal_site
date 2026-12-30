@@ -225,6 +225,23 @@ def get_html(md, preserve_line_breaks=False):
 # Use the earliest supported whole-piece date, at the precision evidenced.
 # Keys are exact titles. Values are YYYY, YYYY-MM or YYYY-MM-DD.
 WRITTEN = {
+    'Preface': '2025-04-18',
+    'Breakfast Ritual': '2025-04-25',
+    'Gifted polymorphism': '2025-05-03',
+    'Weight or lightness': '2025-09-04',
+    'Tampering': '2025-09-16',
+    'Relationships': '2025-10-03',
+    'Coffee break': '2025-10-21',
+    'Originality, authenticity and self-identity': '2025-11-04',
+    'Til then': '2025-11-15',
+    'Fake tattoo': '2025-11-22',
+    'English Proficiency as a class indicator': '2025-12-14',
+    'Dissolution': '2026-01-14',
+    'Endurance running is an abusive self-masturbatory act': '2026-01-17',
+    'The optimal distance of one another': '2026-01-22',
+    'The last semester, there goes my training wheels': '2026-02-07',
+    'Form over functionality': '2026-02-10',
+    'The anatomy of pretentious culture': '2026-02-14',
     'Attention is all we need': '2026-02-17',
     'Vitiligo': '2026-02-22',
     'We should be freakier': '2026-02-27',
@@ -254,27 +271,10 @@ INDIVIDUAL_UPLOADS = {
 
 # Author-selected archive group. Individual composition dates are unknown.
 ARCHIVE_2025 = {
-    'Preface',
-    'Breakfast Ritual',
-    'Gifted polymorphism',
-    'Coffee break',
-    'Dissolution',
-    'Weight or lightness',
-    'Relationships',
-    'Tampering',
     'Typhoon',
-    'Originality, authenticity and self-identity',
     'Fantasy of my own funeral',
-    'Fake tattoo',
-    'Til then',
     'Chaos and comfort',
-    'English Proficiency as a class indicator',
     'Pool in the city',
-    'Endurance running is an abusive self-masturbatory act',
-    'The optimal distance of one another',
-    'The last semester, there goes my training wheels',
-    'Form over functionality',
-    'The anatomy of pretentious culture',
 }
 
 
@@ -296,6 +296,12 @@ if unknown:
 times = {t: written_time("2025") for t in ARCHIVE_2025}
 times.update({t: written_time(day) for t, day in INDIVIDUAL_UPLOADS.items()})
 times.update({t: written_time(day) for t, day in WRITTEN.items()})
+
+# Sort Preface by its first part and expose both dates to the month filter.
+times['Preface'] = ' · '.join((
+    written_time(WRITTEN['Preface'], 'Part 1 — '),
+    written_time('2025-10-25', 'Part 2 — '),
+))
 
 index_cards = {}
 categories = {}
