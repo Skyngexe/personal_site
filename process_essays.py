@@ -294,7 +294,7 @@ dates = {**INDIVIDUAL_UPLOADS, **ESTIMATED, **WRITTEN}
 unknown = dates.keys() - {t for t, _ in essays}
 if unknown:
     raise ValueError(f'Unknown writing titles: {unknown}')
-times = {t: written_time(day, 'Around ' if t in ESTIMATED else '') for t, day in dates.items()}
+times = {t: written_time(day) for t, day in dates.items()}
 
 # Sort Preface by its first part and expose both dates to the month filter.
 times['Preface'] = ' · '.join((
