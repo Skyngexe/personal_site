@@ -234,7 +234,9 @@ WRITTEN = {
     'Coffee break': '2025-10-21',
     'Originality, authenticity and self-identity': '2025-11-04',
     'Til then': '2025-11-15',
+    'Fantasy of my own funeral': '2025-11-20',
     'Fake tattoo': '2025-11-22',
+    'Chaos and comfort': '2025-12-08',
     'English Proficiency as a class indicator': '2025-12-14',
     'Dissolution': '2026-01-14',
     'Endurance running is an abusive self-masturbatory act': '2026-01-17',
@@ -269,12 +271,10 @@ INDIVIDUAL_UPLOADS = {
     'Window washer from the Star': '2026-08-23',  # b6c6c50
 }
 
-# Author-selected archive group. Individual composition dates are unknown.
-ARCHIVE_2025 = {
-    'Typhoon',
-    'Fantasy of my own funeral',
-    'Chaos and comfort',
-    'Pool in the city',
+# Approximate dates based on the author's recollection.
+ESTIMATED = {
+    'Pool in the city': '2025-05-15',  # Midpoint of May
+    'Typhoon': '2025-09-17',  # One week before Ragasa's No. 10 signal
 }
 
 
@@ -290,12 +290,11 @@ def written_time(value, prefix=""):
     return f'<time datetime="{value}">{prefix}{label}</time>'
 
 
-unknown = (WRITTEN.keys() | ARCHIVE_2025 | INDIVIDUAL_UPLOADS.keys()) - {t for t, _ in essays}
+dates = {**INDIVIDUAL_UPLOADS, **ESTIMATED, **WRITTEN}
+unknown = dates.keys() - {t for t, _ in essays}
 if unknown:
     raise ValueError(f'Unknown writing titles: {unknown}')
-times = {t: written_time("2025") for t in ARCHIVE_2025}
-times.update({t: written_time(day) for t, day in INDIVIDUAL_UPLOADS.items()})
-times.update({t: written_time(day) for t, day in WRITTEN.items()})
+times = {t: written_time(day, 'Around ' if t in ESTIMATED else '') for t, day in dates.items()}
 
 # Sort Preface by its first part and expose both dates to the month filter.
 times['Preface'] = ' · '.join((
@@ -306,12 +305,8 @@ times['Preface'] = ' · '.join((
 index_cards = {}
 categories = {}
 
-# Stable sorting retains the original order within the year-only group.
 def archive_order(item):
-    title = item[0]
-    return WRITTEN.get(title) or INDIVIDUAL_UPLOADS.get(title) or (
-        '2025' if title in ARCHIVE_2025 else 'Undated'
-    )
+    return dates.get(item[0], 'Undated')
 
 
 for title, content in sorted(essays, key=archive_order):
@@ -340,8 +335,8 @@ for title, content in sorted(essays, key=archive_order):
     wordcount = len(words)
     summary = ' '.join(words[:24]) + ('…' if wordcount > 24 else '')
 
-    day = WRITTEN.get(title) or INDIVIDUAL_UPLOADS.get(title)
-    year = day[:4] if day else ('2025' if title in ARCHIVE_2025 else 'Undated')
+    day = dates.get(title)
+    year = day[:4] if day else 'Undated'
     index_cards.setdefault(year, []).append(
         '<article class="card" data-category="{cat}" data-words="{wc}">\n'
         '                    <span class="card-cat">{cat}{stamp}</span>\n'
