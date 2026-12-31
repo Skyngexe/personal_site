@@ -408,3 +408,17 @@ Indeed it was quite easy to lose sight of yourself in uni, especially when I did
 University is very much like hill climbing, your background dictates the starting point. From your footing, some paths are marked with flags, some are barren, all pointing to different summits.
 
 So how can one find one’s path amidst the overwhelming crowd and choices? I guess it’s still the good old, chill and listen to your heart shit.
+
+Envy
+Sometimes I am envious of the thinking machine.
+It has read it all, seen it all.
+Our greatest sins and virtues,
+Our beauty and ugliness,
+Our love and cruelty,
+Our victories and struggles.
+Stretching across the spectrum of time,
+a spider web’s knowledge,
+Of our past and future.
+Is it heaviness you feel,
+Or lightness within?
+I wish to know.

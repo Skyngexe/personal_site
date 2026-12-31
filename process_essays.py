@@ -45,6 +45,7 @@ titles = [
     'On being aware',
     'September & Broken Telescope',
     'Archetype',
+    'Envy',
 ]
 
 # --- Clean, consolidated taxonomy (8 categories, no overlaps) ---
@@ -90,6 +91,7 @@ CATEGORY_MAP = {
     'On being aware': 'Philosophy & Reflection',
     'September & Broken Telescope': 'Poems',
     'Archetype': 'Identity & Self',
+    'Envy': 'Poems',
 }
 
 # Order categories should appear in the filter bar
@@ -111,6 +113,7 @@ VERBATIM_TITLES = {
     'On being aware',
     'September & Broken Telescope',
     'Archetype',
+    'Envy',
 }
 
 if not os.path.exists('essays.md'):
@@ -260,6 +263,7 @@ WRITTEN = {
     'Archetype': '2026-08-11',
     'September & Broken Telescope': '2026-09-19',
     'You don’t need the carrot': '2026-12-28',
+    'Envy': '2026-12-30',
 }
 
 # First single-piece additions to essays.md, in the author's local time.
